@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>Khee$Khee Solezz & Bagzz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==================== TUTORIAL MODAL ==================== -->
+    <div class="tutorial-overlay" id="tutorial-overlay">
+        <div class="tutorial-modal">
+            <div class="tutorial-header">
+                <h2>How to Order 👜👟</h2>
+                <button class="tutorial-close" onclick="closeTutorial()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="tutorial-steps">
+                <div class="tutorial-step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>Browse Products</h4>
+                        <p>Scroll through our collection or use the search bar to find what you like. Tap any product to see details.</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>Select Options</h4>
+                        <p>Choose your preferred color, size, and quantity. Check the stock availability shown below.</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>Add to Cart</h4>
+                        <p>Tap "Add to Cart" to keep shopping, or "Buy Now" to go straight to checkout.</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h4>Checkout & Place Order</h4>
+                        <p>Review your cart, confirm your delivery info, and tap "Place Order". We'll handle the rest!</p>
+                    </div>
+                </div>
+                <div class="tutorial-step">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <h4>Track Your Order</h4>
+                        <p>Go to "Orders" in the bottom menu to see your order status updated by the admin in real-time.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tutorial-footer">
+                <label class="tutorial-skip-check">
+                    <input type="checkbox" id="skip-tutorial-check" checked> Don't show this again
+                </label>
+                <button class="btn-primary btn-full" onclick="closeTutorial()">Got It, Let's Shop!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AUTH PAGE ==================== -->
+    <section id="auth-page" class="page active">
+        <div class="auth-bg"></div>
+        <div class="auth-container">
+            <div class="auth-brand">
+                <span class="brand-emoji">👜👟</span>
+                <h1>Khee$Khee Solezz & Bagzz</h1>
+                <p>Premium footwear & bags, unbeatable prices</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email address" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary btn-full">Login</button>
+                <p class="auth-hint">Admin? Use <strong>admin@kheekhee.com</strong> / <strong>Admin@2024</strong></p>
+            </form>
+            <form id="signup-form" class="auth-form" style="display:none" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="signup-name" placeholder="Full name" required minlength="2" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="signup-email" placeholder="Email address" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <input type="tel" id="signup-phone" placeholder="WhatsApp number (e.g. +2348012345678)" required pattern="[\+]?[0-9]{8,15}" title="Enter a valid phone number" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="signup-password" placeholder="Create a strong password" required minlength="8" autocomplete="new-password" oninput="updatePasswordStrength(this.value)">
+                    <div class="strength-meter"><div class="strength-bar" id="strength-bar"></div></div>
+                    <span class="strength-text" id="strength-text"></span>
+                </div>
+                <div class="form-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="signup-confirm" placeholder="Confirm password" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create Account</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== BUYER PAGE ==================== -->
+    <section id="buyer-page" class="page">
+        <div class="marquee-bar">
+            <div class="marquee-track">
+                <span class="marquee-content">Welcome to Khee$Khee Solezz & Bagzz! 👜👟 Buy and Patronize Us Today! Best Prices on Shoes & Bags! 🎉 Quality Guaranteed! Fast Delivery Nationwide! 🚚 Shop Now and Save Big! 💰 Your Favorite Store for Premium Footwear & Bags! ⭐ Trusted by Thousands! ❤️ Buy and Patronize Us Today! 👜👟</span>
+                <span class="marquee-content">Welcome to Khee$Khee Solezz & Bagzz! 👜👟 Buy and Patronize Us Today! Best Prices on Shoes & Bags! 🎉 Quality Guaranteed! Fast Delivery Nationwide! 🚚 Shop Now and Save Big! 💰 Your Favorite Store for Premium Footwear & Bags! ⭐ Trusted by Thousands! ❤️ Buy and Patronize Us Today! 👜👟</span>
+            </div>
+        </div>
+
+        <header class="buyer-header">
+            <div class="header-left">
+                <span class="header-emoji">👜👟</span>
+                <span class="brand-text">Khee$Khee</span>
+            </div>
+            <div class="header-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="search-input" placeholder="Search shoes & bags..." oninput="handleSearch(this.value)" autocomplete="off">
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="navigateTo('cart')" aria-label="Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cart-badge" style="display:none">0</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="buyer-content">
+            <div class="video-advert" id="video-advert" style="display:none">
+                <div class="video-advert-inner">
+                    <video id="advert-video" muted loop playsinline></video>
+                    <div class="video-controls" id="video-controls">
+                        <button class="video-play-btn" id="video-play-btn" onclick="toggleAdvertVideo()"><i class="fa-solid fa-play"></i></button>
+                        <button class="video-close-btn" onclick="closeVideoAdvert()"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="video-ad-label"><i class="fa-solid fa-bullhorn"></i> Sponsored</div>
+                </div>
+            </div>
+
+            <div id="buyer-home" class="buyer-sub active">
+                <div class="hero-banner">
+                    <div class="hero-text">
+                        <h2>Step Into <span>Style</span></h2>
+                        <p>Premium shoes & bags at prices you'll love</p>
+                    </div>
+                </div>
+                <div class="category-chips" id="category-chips"></div>
+                <div class="section-title"><h3>All Products</h3><span id="product-count">0 items</span></div>
+                <div class="product-grid" id="product-grid"></div>
+                <div class="empty-state" id="products-empty" style="display:none"><i class="fa-solid fa-box-open"></i><p>No products yet. Check back soon!</p></div>
+            </div>
+
+            <div id="buyer-detail" class="buyer-sub"></div>
+
+            <div id="buyer-cart" class="buyer-sub">
+                <div class="page-header-bar"><button class="back-btn" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-left"></i></button><h2>Shopping Cart</h2></div>
+                <div id="cart-items"></div>
+                <div class="empty-state" id="cart-empty" style="display:none"><i class="fa-solid fa-bag-shopping"></i><p>Your cart is empty</p><button class="btn-primary" onclick="navigateTo('home')">Browse Products</button></div>
+                <div class="cart-summary" id="cart-summary" style="display:none">
+                    <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₦0</span></div>
+                    <div class="summary-row"><span>Shipping</span><span id="cart-shipping">₦0</span></div>
+                    <div class="summary-row total"><span>Total</span><span id="cart-total">₦0</span></div>
+                    <button class="btn-primary btn-full" onclick="navigateTo('checkout')">Proceed to Checkout</button>
+                </div>
+            </div>
+
+            <div id="buyer-checkout" class="buyer-sub">
+                <div class="page-header-bar"><button class="back-btn" onclick="navigateTo('cart')"><i class="fa-solid fa-arrow-left"></i></button><h2>Checkout</h2></div>
+                <div id="checkout-content"></div>
+            </div>
+
+            <div id="buyer-orders" class="buyer-sub">
+                <div class="page-header-bar"><button class="back-btn" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-left"></i></button><h2>My Orders</h2></div>
+                <div id="my-orders-list"></div>
+                <div class="empty-state" id="orders-empty" style="display:none"><i class="fa-solid fa-receipt"></i><p>No orders yet</p><button class="btn-primary" onclick="navigateTo('home')">Start Shopping</button></div>
+            </div>
+
+            <div id="buyer-profile" class="buyer-sub">
+                <div class="page-header-bar"><button class="back-btn" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-left"></i></button><h2>My Profile</h2></div>
+                <div id="profile-content"></div>
+            </div>
+
+            <!-- ASAP CREATION Footer -->
+            <div class="asap-footer">
+                <div class="asap-line"></div>
+                <p>This site was created by</p>
+                <strong>ASAP CREATION</strong>
+                <p>Contact or message <a href="tel:08028126585">08028126585</a> for your creation</p>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-nav="home" onclick="navigateTo('home')"><i class="fa-solid fa-house"></i><span>Home</span></button>
+            <button class="nav-item" data-nav="explore" onclick="navigateTo('explore')"><i class="fa-solid fa-compass"></i><span>Explore</span></button>
+            <button class="nav-item" data-nav="cart" onclick="navigateTo('cart')"><i class="fa-solid fa-bag-shopping"></i><span>Cart</span></button>
+            <button class="nav-item" data-nav="orders" onclick="navigateTo('orders')"><i class="fa-solid fa-receipt"></i><span>Orders</span></button>
+            <button class="nav-item" data-nav="profile" onclick="navigateTo('profile')"><i class="fa-solid fa-user"></i><span>Me</span></button>
+        </nav>
+    </section>
+
+    <!-- ==================== ADMIN PAGE ==================== -->
+    <section id="admin-page" class="page">
+        <div class="admin-mobile-header">
+            <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <span class="header-emoji" style="font-size:16px">👜👟</span>
+            <span>Admin Panel</span>
+            <button class="icon-btn" onclick="handleLogout()" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-emoji">👜👟</span>
+                <h2>Khee$Khee</h2>
+                <span>Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="sidebar-item active" data-admin="dashboard" onclick="navigateAdmin('dashboard')"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+                <button class="sidebar-item" data-admin="add-product" onclick="navigateAdmin('add-product')"><i class="fa-solid fa-circle-plus"></i> Add Product</button>
+                <button class="sidebar-item" data-admin="products" onclick="navigateAdmin('products')"><i class="fa-solid fa-boxes-stacked"></i> Products</button>
+                <button class="sidebar-item" data-admin="orders" onclick="navigateAdmin('orders')"><i class="fa-solid fa-clipboard-list"></i> Orders</button>
+                <button class="sidebar-item" data-admin="advert" onclick="navigateAdmin('advert')"><i class="fa-solid fa-video"></i> Video Advert</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="sidebar-item logout" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <main class="admin-main">
+            <div id="admin-dashboard" class="admin-sub active">
+                <h2 class="admin-page-title">Dashboard</h2>
+                <div class="stats-grid" id="stats-grid"></div>
+                <div class="admin-section"><h3>Recent Orders</h3><div id="recent-orders"></div></div>
+            </div>
+            <div id="admin-add-product" class="admin-sub">
+                <h2 class="admin-page-title" id="product-form-title">Add New Product</h2>
+                <form id="product-form" class="product-form" onsubmit="handleProductSubmit(event)">
+                    <input type="hidden" id="edit-product-id">
+                    <div class="form-section">
+                        <h4>Product Image</h4>
+                        <div class="upload-zone" id="upload-zone">
+                            <div id="upload-placeholder"><i class="fa-solid fa-cloud-arrow-up"></i><p>Tap to upload image</p><span>JPG, PNG — Max 20MB</span></div>
+                            <img id="image-preview" alt="Preview">
+                            <input type="file" id="image-input" accept="image/*" onchange="handleImageUpload(event)">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin"><label>Product Name</label><input type="text" id="prod-name" placeholder="e.g. Air Max Pro" required></div>
+                        <div class="form-group-admin"><label>Category</label><select id="prod-category" required onchange="onCategoryChange()"><option value="">Select category</option><option value="Sneakers">Sneakers</option><option value="Boots">Boots</option><option value="Sandals">Sandals</option><option value="Slippers">Slippers</option><option value="Formal">Formal</option><option value="Sports">Sports</option><option value="Loafers">Loafers</option><option value="Heels">Heels</option><option value="Bags">Bags</option><option value="Crossbody Bags">Crossbody Bags</option><option value="Handbags">Handbags</option><option value="Backpacks">Backpacks</option><option value="Clutches">Clutches</option><option value="Wallets">Wallets</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin"><label>Selling Price (₦)</label><input type="number" id="prod-price" placeholder="25000" required min="0" step="1" inputmode="numeric"></div>
+                        <div class="form-group-admin"><label>Original Price (₦)</label><input type="number" id="prod-original-price" placeholder="45000 (optional)" min="0" step="1" inputmode="numeric"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin"><label>Shipping Fee (₦)</label><input type="number" id="prod-shipping" placeholder="2000" min="0" step="1" inputmode="numeric" value="0"></div>
+                        <div class="form-group-admin"><label>Stock Quantity</label><input type="number" id="prod-stock" placeholder="50" required min="0" inputmode="numeric"></div>
+                    </div>
+                    <div class="form-section">
+                        <h4>Available Colors</h4>
+                        <div class="color-options" id="color-options"></div>
+                    </div>
+                    <div class="form-section">
+                        <h4 id="size-section-label">Available Sizes</h4>
+                        <div class="size-options" id="size-options"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin"><label>Rating (1-5)</label><input type="number" id="prod-rating" placeholder="4.5" min="1" max="5" step="0.1" value="4.5" inputmode="decimal"></div>
+                    </div>
+                    <div class="form-group-admin full-width"><label>Description</label><textarea id="prod-desc" placeholder="Describe the product..." rows="3"></textarea></div>
+                    <div class="form-actions"><button type="button" class="btn-secondary" onclick="resetProductForm()">Reset</button><button type="submit" class="btn-primary" id="product-submit-btn">Add Product</button></div>
+                </form>
+            </div>
+            <div id="admin-products" class="admin-sub">
+                <h2 class="admin-page-title">Manage Products</h2>
+                <div id="admin-products-list"></div>
+            </div>
+            <div id="admin-orders" class="admin-sub">
+                <h2 class="admin-page-title">All Orders</h2>
+                <div id="admin-orders-list"></div>
+            </div>
+            <div id="admin-advert" class="admin-sub">
+                <h2 class="admin-page-title">Video Advert</h2>
+                <div class="advert-form">
+                    <div class="admin-section"><h4><i class="fa-solid fa-circle-info"></i> How It Works</h4><p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Upload a video advert. It will appear at the top of the store for all clients. They can watch, pause, or close it.</p></div>
+                    <div class="form-section">
+                        <h4>Upload Video Advert</h4>
+                        <div class="upload-zone" id="video-upload-zone">
+                            <div id="video-upload-placeholder"><i class="fa-solid fa-film"></i><p>Tap to upload video</p><span>MP4, WebM — Max 30MB</span></div>
+                            <video id="video-advert-preview" muted loop playsinline></video>
+                            <input type="file" id="video-input" accept="video/mp4,video/webm,video/ogg" onchange="handleVideoUpload(event)">
+                        </div>
+                    </div>
+                    <div id="current-advert-section" style="display:none">
+                        <div class="admin-section"><h4>Current Active Advert</h4>
+                            <video id="current-advert-player" muted loop playsinline style="width:100%;max-height:300px;border-radius:var(--radius-sm);background:var(--surface);"></video>
+                            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                                <button class="btn-secondary btn-sm" onclick="previewCurrentAdvert()"><i class="fa-solid fa-play"></i> Preview</button>
+                                <button class="btn-danger" onclick="removeVideoAdvert()"><i class="fa-solid fa-trash"></i> Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-full" onclick="saveVideoAdvert()" style="margin-top:16px;"><i class="fa-solid fa-floppy-disk"></i> Save Video Advert</button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <div id="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>
